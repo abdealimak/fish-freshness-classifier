@@ -1,5 +1,8 @@
 # 🐟 Fish Freshness Grade Classifier
 
+**Case Study No. 139 · Machine Learning Fundamentals (Module V: Supervised Learning – Classification, CO3)**
+School of Future Tech, ITM Skills University
+
 A machine-learning project that grades the freshness of a fish as **Fresh**, **Acceptable** or **Spoiled** from its gill colour, eye clarity, odour score, days since catch and ice temperature. Two classifiers (**GaussianNB** and **SVC**) are compared, the better one is saved, and a **Streamlit** app lets a fishmonger grade any fish and see the probability of each grade.
 
 ---
@@ -121,7 +124,7 @@ Evaluated on the same stratified split for both models.
 | **GaussianNB** ✅ | 0.861 ± 0.037 | **0.937** | **0.94** | 0 |
 | SVC (RBF) | 0.866 ± 0.036 | 0.905 | 0.90 | 0 |
 
-![Confusion matrices of GaussianNB and SVC on the test set](demo_screenshots/confusion_matrices.png)
+![Confusion matrices of GaussianNB and SVC on the test set](images/confusion_matrices.png)
 
 *Rows = true grade, columns = predicted grade (order: Fresh, Acceptable, Spoiled).*
 
@@ -134,6 +137,15 @@ Evaluated on the same stratified split for both models.
 **Key observations**
 - All errors are between *neighbouring* grades. Neither model confused Fresh with Spoiled, and **neither predicted a Spoiled fish as Fresh**, which is the dangerous mistake in food safety.
 - *Acceptable* is the hardest grade for both models because it overlaps with its two neighbours.
+
+### Which features matter most?
+
+![Feature importance: permutation importance and ANOVA F-score](images/feature_importance.png)
+
+- **Permutation importance** (left): the drop in test accuracy when one feature is shuffled. Gill colour, eye clarity and days since catch matter most for GaussianNB (about 0.17–0.19 each, with overlapping error bars), odour is next (0.14), and ice temperature matters least (0.06).
+- **ANOVA F-score** (right): how clearly each feature separates the three grades (between-grade variance ÷ within-grade variance). Eye clarity, gill colour and days since catch lead; ice temperature is lowest.
+- The features are correlated (all driven by the same underlying freshness), so shuffling one is partly compensated by the others. Read the ranking as indicative, not exact.
+- Ice temperature ranks lowest for *grading*, but it is still used for the separate **cold-chain safety warning** (above 4 °C).
 
 ### Why GaussianNB was selected
 1. **Higher test accuracy** (0.937 vs 0.905) and macro F1, and better on the difficult *Acceptable* grade.
@@ -170,7 +182,8 @@ Evaluated on the same stratified split for both models.
 ├── generate_dataset.py                 # Script that creates the dataset
 ├── requirements.txt                    # Python dependencies
 ├── images/
-│   └── confusion_matrices.png          # Confusion matrices of both models
+│   ├── confusion_matrices.png          # Confusion matrices of both models
+│   └── feature_importance.png          # Feature importance (created by the notebook)
 ├── demo_screenshots/
 │   ├── 1.png                           # Fresh
 │   ├── 2.png                           # Acceptable
@@ -228,6 +241,7 @@ streamlit run app.py
 
 ---
 
-## 👨‍💻 Author
+## Author
 
-**Abdeali Makda**
+**Abdeali Makda** · Roll No. 150096725096 · Cohort: Larry Page
+B.Tech CSE 2025–29 · School of Future Tech, ITM Skills University
