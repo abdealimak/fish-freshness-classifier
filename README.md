@@ -230,5 +230,4 @@ streamlit run app.py
 
 ## Author
 
-**Abdeali Makda** · Roll No. 150096725096 · Cohort: Larry Page
-B.Tech CSE 2025–29 · School of Future Tech, ITM Skills University
+**Abdeali Makda**
