@@ -1,8 +1,5 @@
 # 🐟 Fish Freshness Grade Classifier
 
-**Case Study No. 139 · Machine Learning Fundamentals (Module V: Supervised Learning – Classification, CO3)**
-School of Future Tech, ITM Skills University
-
 A machine-learning project that grades the freshness of a fish as **Fresh**, **Acceptable** or **Spoiled** from its gill colour, eye clarity, odour score, days since catch and ice temperature. Two classifiers (**GaussianNB** and **SVC**) are compared, the better one is saved, and a **Streamlit** app lets a fishmonger grade any fish and see the probability of each grade.
 
 ---
