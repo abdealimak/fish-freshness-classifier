@@ -124,7 +124,7 @@ Evaluated on the same stratified split for both models.
 | **GaussianNB** ✅ | 0.861 ± 0.037 | **0.937** | **0.94** | 0 |
 | SVC (RBF) | 0.866 ± 0.036 | 0.905 | 0.90 | 0 |
 
-![Confusion matrices of GaussianNB and SVC on the test set](images/confusion_matrices.png)
+![Confusion matrices of GaussianNB and SVC on the test set](demo_screenshots/confusion_matrices.png)
 
 *Rows = true grade, columns = predicted grade (order: Fresh, Acceptable, Spoiled).*
 
