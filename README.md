@@ -228,6 +228,6 @@ streamlit run app.py
 
 ---
 
-## Author
+## 👨‍💻 Author
 
 **Abdeali Makda**
