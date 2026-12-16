@@ -140,7 +140,7 @@ Evaluated on the same stratified split for both models.
 
 ### Which features matter most?
 
-![Feature importance: permutation importance and ANOVA F-score](images/feature_importance.png)
+![Feature importance: permutation importance and ANOVA F-score](demo_screenshots/feature_importance.png)
 
 - **Permutation importance** (left): the drop in test accuracy when one feature is shuffled. Gill colour, eye clarity and days since catch matter most for GaussianNB (about 0.17–0.19 each, with overlapping error bars), odour is next (0.14), and ice temperature matters least (0.06).
 - **ANOVA F-score** (right): how clearly each feature separates the three grades (between-grade variance ÷ within-grade variance). Eye clarity, gill colour and days since catch lead; ice temperature is lowest.
